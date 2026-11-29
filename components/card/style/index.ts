@@ -175,6 +175,7 @@ const genCardGridStyle: GenerateStyle<CardToken, CSSObject> = (token) => {
 const genCardActionsStyle: GenerateStyle<CardToken, CSSObject> = (token) => {
   const {
     componentCls,
+    antCls,
     iconCls,
     actionsLiMargin,
     cardActionsIconSize,
@@ -209,7 +210,7 @@ const genCardActionsStyle: GenerateStyle<CardToken, CSSObject> = (token) => {
           transition: `color ${token.motionDurationMid}`,
         },
 
-        [`a:not(${componentCls}-btn), > ${iconCls}`]: {
+        [`a:not(${antCls}-btn-default), > ${iconCls}`]: {
           display: 'inline-block',
           width: '100%',
           color: token.colorIcon,
