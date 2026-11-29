@@ -458,4 +458,19 @@ describe('Card', () => {
     expect(container.querySelector('.ant-card-meta-title')?.textContent).toBe('0');
     expect(container.querySelector('.ant-card-meta-description')?.textContent).toBe('0');
   });
+
+  it('should keep icon button with href in actions as a flex button', () => {
+    const { container } = render(
+      <Card
+        actions={[
+          <Button key="link" href="https://ant.design" icon={<span className="custom-icon" />}>
+            Link
+          </Button>,
+        ]}
+      />,
+    );
+    const anchor = container.querySelector('.ant-card-actions a.ant-btn');
+    expect(anchor).toHaveClass('ant-btn-default');
+    expect(anchor?.querySelector('.ant-btn-icon')).toBeInTheDocument();
+  });
 });
